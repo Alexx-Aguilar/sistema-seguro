@@ -1,0 +1,49 @@
+{
+  "info": {
+    "name": "SecureVault API",
+    "description": "Pruebas funcionales y de seguridad del laboratorio OWASP.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Health",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/health" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Health responde 200', () => pm.response.to.have.status(200));", "pm.test('No expone versiones', () => pm.expect(pm.response.text()).not.to.include('node'));"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "02 Register",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{email}}\",\n  \"name\": \"{{name}}\",\n  \"password\": \"{{password}}\",\n  \"sensitiveData\": \"{{sensitiveData}}\"\n}" }, "url": "{{baseUrl}}/auth/register" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Registro exitoso o ya existente', () => pm.expect([201, 409]).to.include(pm.response.code));"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "03 Login",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}" }, "url": "{{baseUrl}}/auth/login" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Login responde 200', () => pm.response.to.have.status(200));", "pm.test('Cookie de sesión existe', () => pm.expect(pm.cookies.has('sv_session')).to.be.true);"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "04 Create note",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Nota de prueba\",\n  \"content\": \"Contenido privado cifrado\"\n}" }, "url": "{{baseUrl}}/notes" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Nota creada', () => pm.response.to.have.status(201));", "if (pm.response.code === 201) pm.environment.set('noteId', pm.response.json().note.id);"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "05 List notes",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/notes" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Lista de notas responde 200', () => pm.response.to.have.status(200));"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "06 Read note",
+      "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/notes/{{noteId}}" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Nota legible para su dueño', () => pm.response.to.have.status(200));", "pm.test('Contenido descifrado en API', () => pm.expect(pm.response.json().note.content).to.exist);"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "07 Logout",
+      "request": { "method": "POST", "header": [], "url": "{{baseUrl}}/auth/logout" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Logout invalida sesión', () => pm.expect([204, 401]).to.include(pm.response.code));"], "type": "text/javascript" } }]
+    },
+    {
+      "name": "08 Injection rejected",
+      "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"' OR 1=1 --\",\n  \"password\": \"x\"\n}" }, "url": "{{baseUrl}}/auth/login" },
+      "event": [{ "listen": "test", "script": { "exec": ["pm.test('Inyección no autentica', () => pm.expect([400, 401, 429]).to.include(pm.response.code));"], "type": "text/javascript" } }]
+    }
+  ]
+}
