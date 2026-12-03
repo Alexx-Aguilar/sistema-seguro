@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureVault - Informe final de evidencias</title>
+  <style>
+    :root{--navy:#14213d;--blue:#2563eb;--green:#138a52;--gray:#64748b;--line:#dbe4ef;--bg:#f3f6fb}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{max-width:1100px;margin:28px auto;padding:0 18px 60px}.hero{color:white;background:linear-gradient(135deg,#14213d,#2563eb);border-radius:20px;padding:34px;box-shadow:0 12px 28px #14213d30}
+    h1{margin:0;font-size:36px}.hero p{margin:7px 0 0;opacity:.92}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:20px;box-shadow:0 5px 18px #14213d0d}
+    h2{margin:0 0 14px;color:#173b91} h3{margin:0 0 8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:15px}.stat strong{display:block;font-size:27px;color:var(--blue)}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f8fafc;color:#334155}.ok{color:var(--green);font-weight:700}a{color:var(--blue)}code{background:#eef2ff;padding:2px 5px;border-radius:5px}
+    .evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.shot{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.shot img{width:100%;height:190px;object-fit:contain;background:#10131a;border-radius:8px}.shot h3{margin-top:10px;color:#173b91}.note{border-left:4px solid #e0a11a;background:#fff9e9;padding:13px 16px;border-radius:6px}.small{color:var(--gray);font-size:13px}
+    @media print{body{background:#fff}main{margin:0;max-width:none}.card{box-shadow:none;break-inside:avoid}.shot img{height:150px}.hero{box-shadow:none}}
+  </style>
+</head>
+<body>
+<main>
+  <section class="hero"><h1>SecureVault</h1><p>Informe final de evidencias - Laboratorio OWASP</p><p>Node.js + PostgreSQL + Render + GitHub Actions</p></section>
+
+  <section class="card"><h2>Resumen</h2><div class="grid">
+    <div class="stat"><strong class="ok">13/13</strong>Evidencias visuales</div>
+    <div class="stat"><strong class="ok">3/3</strong>Pruebas automatizadas</div>
+    <div class="stat"><strong class="ok">0</strong>Vulnerabilidades high/critical</div>
+    <div class="stat"><strong class="ok">Live</strong>Servicio desplegado</div>
+  </div>
+  <p><b>Repositorio:</b> <a href="https://github.com/Alexx-Aguilar/sistema-seguro">github.com/Alexx-Aguilar/sistema-seguro</a></p>
+  <p><b>Producción:</b> <a href="https://securevault-api-alexx.onrender.com">securevault-api-alexx.onrender.com</a></p></section>
+
+  <section class="card"><h2>Matriz de evidencias</h2><table><thead><tr><th>ID</th><th>Prueba</th><th>Resultado</th><th>Archivo</th></tr></thead><tbody>
+    <tr><td>E-01</td><td>Health check</td><td><code>200</code> y <code>status: ok</code></td><td>E01-health.png</td></tr>
+    <tr><td>E-02</td><td>Registro</td><td>Usuario creado sin exponer contraseña</td><td>E02-register.png</td></tr>
+    <tr><td>E-03</td><td>Login</td><td>Sesión autenticada creada</td><td>E03-login.png</td></tr>
+    <tr><td>E-04</td><td>Perfil</td><td>Consulta autenticada de <code>/me</code></td><td>E04-profile.png</td></tr>
+    <tr><td>E-05</td><td>Nota propia</td><td>Nota creada correctamente</td><td>E05-note.png</td></tr>
+    <tr><td>E-06</td><td>IDOR</td><td>Usuario B recibe <code>404</code></td><td>E06-idor-404.png</td></tr>
+    <tr><td>E-07</td><td>Login incorrecto</td><td>Credenciales inválidas reciben <code>401</code></td><td>E07-login-401.png</td></tr>
+    <tr><td>E-08</td><td>Rate limiting</td><td>Exceso de intentos recibe <code>429</code></td><td>E08-rate-limit-429.png</td></tr>
+    <tr><td>E-09</td><td>Eventos admin</td><td>Administrador consulta <code>/admin/events</code></td><td>E09-admin-events.png</td></tr>
+    <tr><td>E-10</td><td>Control de roles</td><td>Usuario normal recibe <code>403</code></td><td>E10-role-403.png</td></tr>
+    <tr><td>E-11</td><td>Logout</td><td>Sesión cerrada recibe <code>401</code></td><td>E11-logout-401.png</td></tr>
+    <tr><td>E-12</td><td>CI/CD</td><td><code>secure-ci</code> en verde</td><td>E12-github-actions.png</td></tr>
+    <tr><td>E-13</td><td>Despliegue</td><td>Render muestra el servicio <code>Live</code></td><td>E13-render-live.png</td></tr>
+  </tbody></table></section>
+
+  <section class="card"><h2>Capturas de evidencia</h2><div class="evidence">
+    <article class="shot"><img src="evidencias/E01-health.png"><h3>E-01 - Health</h3><p>El servicio responde correctamente.</p></article>
+    <article class="shot"><img src="evidencias/E02-register.png"><h3>E-02 - Registro</h3><p>Registro exitoso sin mostrar contraseña.</p></article>
+    <article class="shot"><img src="evidencias/E03-login.png"><h3>E-03 - Login</h3><p>Inicio de sesión exitoso.</p></article>
+    <article class="shot"><img src="evidencias/E04-profile.png"><h3>E-04 - Perfil</h3><p>Consulta autenticada del perfil.</p></article>
+    <article class="shot"><img src="evidencias/E05-note.png"><h3>E-05 - Nota</h3><p>Creación de nota propia.</p></article>
+    <article class="shot"><img src="evidencias/E06-idor-404.png"><h3>E-06 - IDOR</h3><p>Acceso de otro usuario bloqueado con 404.</p></article>
+    <article class="shot"><img src="evidencias/E07-login-401.png"><h3>E-07 - Login inválido</h3><p>Credenciales incorrectas bloqueadas.</p></article>
+    <article class="shot"><img src="evidencias/E08-rate-limit-429.png"><h3>E-08 - Rate limit</h3><p>Demasiados intentos producen 429.</p></article>
+    <article class="shot"><img src="evidencias/E09-admin-events.png"><h3>E-09 - Eventos</h3><p>Consulta administrativa de eventos.</p></article>
+    <article class="shot"><img src="evidencias/E10-role-403.png"><h3>E-10 - Roles</h3><p>Usuario normal bloqueado con 403.</p></article>
+    <article class="shot"><img src="evidencias/E11-logout-401.png"><h3>E-11 - Logout</h3><p>La sesión invalidada devuelve 401.</p></article>
+    <article class="shot"><img src="evidencias/E12-github-actions.png"><h3>E-12 - CI</h3><p>Workflow secure-ci exitoso.</p></article>
+    <article class="shot"><img src="evidencias/E13-render-live.png"><h3>E-13 - Render</h3><p>Servicio desplegado y activo.</p></article>
+  </div></section>
+
+  <section class="card"><h2>Controles implementados</h2><p>Argon2id para contraseñas; AES-256-GCM con IV aleatorio; hash de tokens; cookies HttpOnly; validación Zod; consultas parametrizadas; control de propietario; roles; Helmet/CSP; CORS restringido; rate limiting; logs y errores genéricos.</p><div class="note">No se incluyen archivos <code>.env</code>, contraseñas, cookies, tokens ni claves secretas.</div></section>
+  <section class="card"><h2>Resultados técnicos</h2><ul><li><code>npm test</code>: 3 pruebas correctas.</li><li><code>npm audit --audit-level=high</code>: 0 vulnerabilidades.</li><li>GitHub Actions ejecuta instalación, auditoría y pruebas.</li><li>Base de datos PostgreSQL gestionada en Neon.</li></ul></section>
+  <p class="small">SecureVault - Informe preparado para entrega académica.</p>
+</main>
+</body></html>
